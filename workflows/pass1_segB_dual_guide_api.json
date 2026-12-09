@@ -1,0 +1,266 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "char_3view.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "color_card.png"
+    }
+  },
+  "12": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "ref_segB_640x352_124f.mp4",
+      "force_rate": 24,
+      "custom_width": 640,
+      "custom_height": 352,
+      "frame_load_cap": 124,
+      "skip_first_frames": 0,
+      "select_every_nth": 1
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "audio_vae": [
+        "5",
+        0
+      ],
+      "prompt": "2D anime flat cel-shading, clean crisp dark ink outlines, hard-edge shadow tiers, vibrant pop-art music video style.\n二维日系硬边赛璐璐动画风格，清晰干净的深色线稿，平涂色块与硬边阴影，拒绝写实光影与油画笔触。\n保持与前段完全一致的画风、光影与人物比例；画面仅一名主角，严禁画面边角出现多余人脸或杂影。\nStrictly preserve the character identity, hairstyle, eyes, and outfit from <Picture 1>.\nKeep the exact solid background hue from <Picture 2> and crisp white kinetic typography behind the character.\nReproduce the exact remaining dance choreography and wink closeup closing seamlessly looping back to the opening pose from <Video 1>.",
+      "width": 864,
+      "height": 480,
+      "length": 124,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ],
+      "ref_videos.ref_video_0": [
+        "12",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "guide_A_tail5_864x480.mp4",
+      "force_rate": 24,
+      "custom_width": 864,
+      "custom_height": 480,
+      "frame_load_cap": 5,
+      "skip_first_frames": 0,
+      "select_every_nth": 1
+    }
+  },
+  "14": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "guide_A_frame0_864x480.png"
+    }
+  },
+  "21": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "20",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "latent": [
+        "20",
+        1
+      ],
+      "image": [
+        "13",
+        0
+      ],
+      "frame_idx": 0
+    }
+  },
+  "22": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "21",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "latent": [
+        "20",
+        1
+      ],
+      "image": [
+        "14",
+        0
+      ],
+      "frame_idx": -1
+    }
+  },
+  "30": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "31": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "32": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "scheduler": "beta",
+      "steps": 4,
+      "denoise": 1.0
+    }
+  },
+  "33": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "conditioning": [
+        "22",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "30",
+        0
+      ],
+      "guider": [
+        "33",
+        0
+      ],
+      "sampler": [
+        "31",
+        0
+      ],
+      "sigmas": [
+        "32",
+        0
+      ],
+      "latent_image": [
+        "20",
+        1
+      ]
+    }
+  },
+  "35": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "34",
+        0
+      ]
+    }
+  },
+  "36": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "35",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "37": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "36",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "not_a_sin_pass1_segB",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 14,
+      "save_metadata": true,
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}

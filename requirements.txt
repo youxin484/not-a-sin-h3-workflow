@@ -1,0 +1,6 @@
+pillow>=10.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+# Optional for PyTorch RealESRGAN 4x super-resolution:
+# torch>=2.2.0
+# spandrel>=0.4.0

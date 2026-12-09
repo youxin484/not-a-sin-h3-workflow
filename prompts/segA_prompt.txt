@@ -1,0 +1,6 @@
+2D anime flat cel-shading, clean crisp dark ink outlines, hard-edge shadow tiers, vibrant pop-art music video style.
+二维日系硬边赛璐璐动画风格，清晰干净的深色线稿，平涂色块与硬边阴影，拒绝写实光影与油画笔触。
+第1帧起主角即清晰满不透明度登场，严禁开场纯色淡入；画面仅一名主角，严禁画面边角出现多余人脸或杂影。
+Strictly preserve the character identity, hairstyle, eyes, and outfit from <Picture 1>.
+Use the exact solid background hue from <Picture 2> with bold white kinetic background typography behind the character.
+Reproduce every beat-synced camera cut, pose, hand gesture, and 128 BPM dance rhythm from <Video 1> frame-for-frame.

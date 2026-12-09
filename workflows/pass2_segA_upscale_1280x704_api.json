@@ -1,0 +1,276 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 0.85
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "LatentUpscaleModelLoader",
+    "inputs": {
+      "model_name": "minimax_h3_latent_upscaler_3d_fp16.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "char_3view.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "color_card.png"
+    }
+  },
+  "12": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "ref_segA_640x352_107f.mp4",
+      "force_rate": 24,
+      "custom_width": 640,
+      "custom_height": 352,
+      "frame_load_cap": 107,
+      "skip_first_frames": 0,
+      "select_every_nth": 1
+    }
+  },
+  "15": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "not_a_sin_pass1_segA_00001.mp4",
+      "force_rate": 24,
+      "custom_width": 864,
+      "custom_height": 480,
+      "frame_load_cap": 107,
+      "skip_first_frames": 0,
+      "select_every_nth": 1
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "audio_vae": [
+        "5",
+        0
+      ],
+      "prompt": "2D anime flat cel-shading, clean crisp dark ink outlines, hard-edge shadow tiers, vibrant pop-art music video style.\n二维日系硬边赛璐璐动画风格，清晰干净的深色线稿，平涂色块与硬边阴影，拒绝写实光影与油画笔触。\n第1帧起主角即清晰满不透明度登场，严禁开场纯色淡入；画面仅一名主角，严禁画面边角出现多余人脸或杂影。\nStrictly preserve the character identity, hairstyle, eyes, and outfit from <Picture 1>.\nUse the exact solid background hue from <Picture 2> with bold white kinetic background typography behind the character.\nReproduce every beat-synced camera cut, pose, hand gesture, and 128 BPM dance rhythm from <Video 1> frame-for-frame.",
+      "width": 1280,
+      "height": 704,
+      "length": 107,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "10",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "11",
+        0
+      ],
+      "ref_videos.ref_video_0": [
+        "12",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "15",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "26": {
+    "class_type": "MiniMaxH3LatentUpscaleWithModel",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "samples": [
+        "25",
+        0
+      ],
+      "width": 1280,
+      "height": 704
+    }
+  },
+  "27": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "20",
+        1
+      ]
+    }
+  },
+  "28": {
+    "class_type": "LTXVConcatAVLatent",
+    "inputs": {
+      "video_latent": [
+        "26",
+        0
+      ],
+      "audio_latent": [
+        "27",
+        1
+      ]
+    }
+  },
+  "30": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "31": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "32": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "scheduler": "beta",
+      "steps": 3,
+      "denoise": 0.38
+    }
+  },
+  "33": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "conditioning": [
+        "20",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "30",
+        0
+      ],
+      "guider": [
+        "33",
+        0
+      ],
+      "sampler": [
+        "31",
+        0
+      ],
+      "sigmas": [
+        "32",
+        0
+      ],
+      "latent_image": [
+        "28",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "34",
+        0
+      ]
+    }
+  },
+  "36": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "35",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "37": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "36",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "not_a_sin_pass2_segA",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 14,
+      "save_metadata": true,
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}

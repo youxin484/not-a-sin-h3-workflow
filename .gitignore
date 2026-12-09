@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+work/
+out/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.pth
+*.safetensors
+.DS_Store
+Thumbs.db
