@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 work/
 out/
+_intro_build/
 *.mp4
 *.mov
 *.wav

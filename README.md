@@ -3,8 +3,11 @@
 > **RTX 3060 12GB 全量实测 · 两采双锁帧无缝闭环（接缝 32.6–35.3 dB / 闭环 30.3–31.9 dB）· RealESRGAN 1080p 清澈赛璐璐超分**
 
 <p align="center">
-  <img src="showcase/sin_5chars_grid.jpg" alt="不是罪过 5 角色赛璐璐舞蹈实测效果" width="860" />
+  <img src="showcase/cover_not_a_sin_bundle_1080p.png" alt="不是罪过 MiniMax-H3 1080p 赛璐璐工作流" width="860" />
 </p>
+
+- **B 站 2P 合集（P1 流程拆解 + P2 五角色连播演示）**：[BV1TYCBz7EJz](https://www.bilibili.com/video/BV1TYCBz7EJz)
+- **GitHub Releases 一键压缩包**：[v1.0.0 (`not-a-sin-h3-workflow-v1.0.0.zip`)](https://github.com/youxin484/not-a-sin-h3-workflow/releases/latest)
 
 本仓库完整开源 **「不是罪过 / 低皮质醇摇」**（原曲《Ai Đưa Em Về (Cukak Remix)》，精确 `128.00 BPM`）的本地 **ComfyUI MiniMax-H3 Ref2VA** 赛璐璐角色换装动作复刻全链路工作流，已在 **RTX 3060 12GB** 上完成 5 角色全量验证。
 
